@@ -97,13 +97,13 @@ Deploy is automatic: push to `main` → Cloudflare Pages build; GitHub Actions a
 - Phase 2 (engine) done: `packages/engine`, ~100 tests, 93 % line coverage.
 - Phase 3 (content) done: 10 + 5 levels, modules 3–7 "în curând", ref/starter CI gate, hidden cases.
 - Phases 4–5 done: level screen matching the prototype, stack visualizer, map, guest progress/streak/drafts.
-- Phase 6 (backend) done: migrations + RLS (pgTAP), `submit` Edge Function, auth pages, sync queue, guest import — all running against local Supabase.
+- Phase 6 (backend) done: migrations + RLS + explicit table grants (pgTAP), `submit` Edge Function, auth pages, sync queue, guest import.
 - Phase 7 (teacher dashboard) done: `/teacher`, `/teacher/class/:id`, CSV export.
 - Phase 8 (quality) done: 35 Playwright e2e incl. axe, Lighthouse ≥ 98 perf / 100 a11y.
-- Phase 9 prepared: deploy/keep-alive/backup workflows, CSP headers, DEPLOY.md. Production deploy is blocked on owner accounts (docs/PLAN.md › Blockers).
+- Phase 9 (deploy) done 2026-12-17: live at https://sda-quest.pages.dev (Cloudflare Pages) + Supabase `jgzhcndhytnklpcsuwpy` (eu-central-1, Free). Deploy Supabase runs after green CI on `main`; keep-alive and backup verified; production checks recorded in `docs/DEPLOY.md` › Current production setup. Auth: Email + GitHub; owner account promoted to teacher.
+- Later (owner): Google OAuth, custom SMTP (see `docs/DEPLOY.md` › Later).
 - Phase 10: HOW-TO-ADD-LEVEL verified by adding `numara-x`; checklist walked.
-- Known limitations: C subset (no arrays/int*/floats); `hintsUsed`/`solutionShown` are client-reported (solution correctness is always server-verified); built-in Supabase mailer is rate-limited (use OAuth or custom SMTP).
-- Known limitations: the C subset has no arrays, no `int*`, no floats, no local references (see `ENGINE.md`).
+- Known limitations: the C subset has no arrays, no `int*`, no floats, no local references (see `ENGINE.md`); `hintsUsed`/`solutionShown` are client-reported (solution correctness is always server-verified); built-in Supabase mailer is rate-limited (use GitHub sign-in until custom SMTP is set up).
 
 ## 8. History
 
