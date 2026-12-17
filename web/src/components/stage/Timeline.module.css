@@ -1,0 +1,78 @@
+.tlw {
+  padding: 12px 20px 6px;
+  border-top: var(--border) solid var(--line);
+}
+.trk {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  height: 22px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.tk {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line);
+  transition: height 0.2s;
+}
+.past {
+  background: color-mix(in srgb, var(--cy) 55%, var(--line));
+}
+.cond {
+  opacity: 0.75;
+}
+.error {
+  background: var(--bad);
+}
+.free {
+  background: var(--mute);
+}
+.now {
+  height: 16px;
+  background: var(--cy);
+  box-shadow: 0 0 0 3px var(--cyb);
+}
+.now.error {
+  background: var(--bad);
+}
+.tlm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.tlm > span {
+  font-size: 14px;
+  color: var(--mute);
+  font-weight: 600;
+}
+.stepNo {
+  color: var(--ink);
+  font-weight: 800;
+}
+.pl2 {
+  display: flex;
+  gap: 6px;
+}
+.pl2 :global(.btn) {
+  width: 44px;
+  padding: 0;
+}
+.pl2 svg {
+  width: 15px;
+  fill: currentColor;
+}
+.play {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--panel) !important;
+}
+@media (max-width: 700px) {
+  .tlw {
+    padding: 12px 14px 6px;
+  }
+}

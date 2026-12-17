@@ -1,0 +1,260 @@
+.stg {
+  grid-area: stage;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 1081px) {
+  .stg {
+    position: sticky;
+    top: 18px;
+  }
+}
+.sh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-bottom: var(--border) solid var(--line);
+}
+.sh h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.sh h2 span {
+  color: var(--mute);
+  font-weight: 500;
+}
+.demo svg {
+  width: 14px;
+  fill: currentColor;
+}
+.board {
+  position: relative;
+  background-color: var(--board-bg);
+  background-image: radial-gradient(var(--dot) 1.4px, transparent 1.5px);
+  background-size: 24px 24px;
+  padding: 16px 16px 4px;
+}
+.exp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: fit-content;
+  margin: 0 auto;
+  border: var(--border) dashed var(--mute);
+  border-radius: 14px;
+  padding: 8px 14px;
+  background: var(--panel);
+}
+.exp > b {
+  font-size: 14px;
+  margin-right: 4px;
+}
+.chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ec {
+  font: 700 14px var(--font-code);
+  border: var(--border) solid var(--line);
+  border-radius: 8px;
+  padding: 2px 9px;
+  background: var(--panel);
+}
+.ec.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: var(--okb);
+}
+.ec.bad {
+  border-color: var(--bad);
+  color: var(--bad);
+  background: var(--badb);
+}
+.ec.nul {
+  color: var(--mute);
+  border-radius: var(--r-pill);
+  font-size: 12px;
+}
+.ea {
+  width: 18px;
+  height: 2px;
+  background: var(--mute);
+  position: relative;
+}
+.ea::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  border: 4px solid transparent;
+  border-left: 6px solid var(--mute);
+  border-right: 0;
+}
+.ret {
+  font: 700 13px var(--font-code);
+  color: var(--mute);
+}
+.scroller {
+  position: relative;
+}
+.svgWrap {
+  position: relative;
+}
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  min-height: 240px;
+}
+.callout {
+  position: absolute;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(300px, 70%);
+  background: var(--panel);
+  border: 2px solid var(--bad);
+  border-radius: var(--r-md);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  display: flex;
+  gap: 8px;
+  animation: pop 0.3s ease-out;
+  z-index: 2;
+}
+.callout::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 12px;
+  height: 12px;
+  background: var(--panel);
+  border-left: 2px solid var(--bad);
+  border-top: 2px solid var(--bad);
+  transform: translateX(-50%) rotate(45deg);
+}
+.calloutBlock {
+  position: static;
+  transform: none;
+  max-width: none;
+  width: auto;
+  margin: 4px 0 10px;
+}
+.calloutBlock::before {
+  display: none;
+}
+.callout b {
+  color: var(--bad);
+}
+.cap {
+  margin: 8px 20px 0;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--cap-bg);
+  font-size: 16px;
+}
+.cap b {
+  margin-right: 4px;
+}
+.cap.cond {
+  background: var(--warnb);
+}
+.cap.err {
+  background: var(--badb);
+  color: var(--bad);
+  font-weight: 600;
+}
+.vars {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 20px 16px;
+  min-height: 20px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 14px var(--font-code);
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 2px 10px;
+}
+.chip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--p6);
+}
+.chip.p0 i {
+  background: var(--p0);
+}
+.chip.p1 i {
+  background: var(--p1);
+}
+.chip.p2 i {
+  background: var(--p2);
+}
+.chip.p3 i {
+  background: var(--p3);
+}
+.chip.p4 i {
+  background: var(--p4);
+}
+.chip.p5 i {
+  background: var(--p5);
+}
+.chip.int {
+  color: var(--mute);
+}
+.chip.bad {
+  border-color: var(--bad);
+  color: var(--bad);
+  background: var(--badb);
+}
+.conf {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.conf i {
+  position: absolute;
+  top: -10px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: fall 1.9s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+@keyframes fall {
+  to {
+    transform: translate(var(--dx), 620px) rotate(var(--r));
+    opacity: 0;
+  }
+}
+@media (max-width: 700px) {
+  .scroller {
+    overflow-x: auto;
+  }
+  .svg {
+    min-width: 640px;
+  }
+  .sh {
+    padding: 12px 14px;
+  }
+  .cap {
+    margin: 8px 14px 0;
+  }
+  .vars {
+    padding: 10px 14px 14px;
+  }
+}
