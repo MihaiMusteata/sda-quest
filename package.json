@@ -1,0 +1,47 @@
+{
+  "name": "sda-quest",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:engine": "vitest run --project engine",
+    "test:content": "vitest run --project content",
+    "test:web": "vitest run --project web",
+    "coverage": "vitest run --coverage",
+    "e2e": "pnpm --filter web e2e",
+    "mascot": "node scripts/extract-mascot.mjs",
+    "supabase": "supabase",
+    "vendor:functions": "node scripts/vendor-functions.mjs",
+    "db:start": "node scripts/vendor-functions.mjs && supabase start",
+    "db:reset": "supabase db reset",
+    "functions:serve": "node scripts/vendor-functions.mjs && supabase functions serve"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "supabase": "^3.6.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "supabase"
+    ]
+  }
+}

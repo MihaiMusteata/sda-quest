@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.local
+.DS_Store
+supabase/.temp/
+supabase/.branches/
+web/playwright-report/
+web/test-results/
+web/e2e/__screenshots__/actual/
+*.tsbuildinfo
+supabase/functions/_shared/vendor/
+supabase/.env
+.secrets/
