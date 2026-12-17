@@ -1,0 +1,180 @@
+/* SVG internals of the stage (class names are generated as strings by the
+   visualizers, so they are global, scoped under .stage-svg). Port of the prototype. */
+.stage-svg .nd .sh {
+  fill: var(--node-shadow);
+}
+.stage-svg .nd .nb {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.stage-svg .nd .ps {
+  fill: var(--node-slot);
+}
+.stage-svg .nd .nv {
+  font: 700 22px var(--font-code);
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.stage-svg .nd .dot {
+  fill: var(--ink);
+}
+.stage-svg .nd .slash {
+  stroke: var(--mute);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.stage-svg .nd .ng {
+  font: 700 18px var(--font-code);
+  fill: var(--bad);
+  text-anchor: middle;
+}
+.stage-svg .nd.hl .nb {
+  stroke: var(--cy);
+  stroke-width: 3;
+}
+.stage-svg .nd.hl .ps {
+  fill: var(--cyb);
+}
+.stage-svg .nd.ok .nb {
+  stroke: var(--ok);
+  stroke-width: 3;
+  fill: var(--okb);
+}
+.stage-svg .nd.ok .nv {
+  fill: var(--ok);
+}
+.stage-svg .nd.bad .nb,
+.stage-svg .nd.leak .nb {
+  fill: var(--badb);
+  stroke: var(--bad);
+  stroke-width: 3;
+}
+.stage-svg .nd.bad .nv,
+.stage-svg .nd.leak .nv {
+  fill: var(--bad);
+}
+.stage-svg .nd.leak .nb {
+  stroke-dasharray: 7 5;
+}
+.stage-svg .nd.freed .nb {
+  stroke-dasharray: 4 4;
+  fill: none;
+}
+.stage-svg .nd.freed .sh {
+  fill: none;
+}
+.stage-svg .lab {
+  font: 700 13px var(--font-ui);
+  fill: var(--mute);
+  text-anchor: middle;
+}
+.stage-svg .lab.lb {
+  fill: var(--bad);
+}
+.stage-svg .ar {
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+.stage-svg .ar-ink {
+  stroke: var(--ink);
+}
+.stage-svg .ar-acc {
+  stroke: var(--cy);
+  stroke-width: 3;
+}
+.stage-svg .ar-bad {
+  stroke: var(--bad);
+  stroke-width: 3;
+}
+.stage-svg .ar-ok {
+  stroke: var(--ok);
+  stroke-width: 2.6;
+}
+.stage-svg .mk-ink {
+  fill: var(--ink);
+}
+.stage-svg .mk-acc {
+  fill: var(--cy);
+}
+.stage-svg .mk-bad {
+  fill: var(--bad);
+}
+.stage-svg .mk-ok {
+  fill: var(--ok);
+}
+.stage-svg .np {
+  fill: var(--panel);
+  stroke: var(--mute);
+  stroke-width: 1.5;
+}
+.stage-svg .npt {
+  font: 700 12px var(--font-code);
+  fill: var(--mute);
+  text-anchor: middle;
+}
+.stage-svg .tag path,
+.stage-svg .tag rect {
+  fill: var(--p6);
+}
+.stage-svg .tag text {
+  fill: var(--tag-ink);
+  font: 700 13.5px var(--font-code);
+  text-anchor: middle;
+}
+.stage-svg .tag.p0 path {
+  fill: var(--p0);
+}
+.stage-svg .tag.p1 path {
+  fill: var(--p1);
+}
+.stage-svg .tag.p2 path {
+  fill: var(--p2);
+}
+.stage-svg .tag.p3 path {
+  fill: var(--p3);
+}
+.stage-svg .tag.p4 path {
+  fill: var(--p4);
+}
+.stage-svg .tag.p5 path {
+  fill: var(--p5);
+}
+.stage-svg .tag.bad rect {
+  fill: var(--bad);
+}
+.stage-svg .stem {
+  stroke: var(--bad);
+  stroke-width: 2.2;
+}
+.stage-svg .nullbox rect {
+  fill: var(--badb);
+  stroke: var(--bad);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 4;
+}
+.stage-svg .nullbox text {
+  fill: var(--bad);
+  font: 700 13px var(--font-code);
+  text-anchor: middle;
+}
+.stage-svg .ghost rect {
+  fill: none;
+  stroke: var(--mute);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+.stage-svg .ghost.ok rect {
+  stroke: var(--ok);
+}
+.stage-svg .ghost.bad rect {
+  stroke: var(--bad);
+  stroke-width: 2.6;
+}
+.stage-svg .gv {
+  font: 700 20px var(--font-code);
+  fill: var(--bad);
+  opacity: 0.8;
+  text-anchor: middle;
+}
