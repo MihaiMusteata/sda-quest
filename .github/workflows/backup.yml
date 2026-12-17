@@ -1,0 +1,53 @@
+name: Weekly database backup
+
+# Supabase Free has no point-in-time recovery. Every Sunday we dump roles, schema and
+# data, encrypt the archive (artifacts of public repos can be downloaded by any signed-in
+# GitHub user) and keep it as an artifact for 90 days (the maximum for public repos).
+on:
+  schedule:
+    - cron: '41 2 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check configuration
+        id: cfg
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASSPHRASE" ]; then
+            echo "::notice::SUPABASE_DB_URL / BACKUP_PASSPHRASE not set — skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: supabase/setup-cli@v1
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          version: latest
+      - name: Dump
+        if: steps.cfg.outputs.skip != 'true'
+        run: |
+          mkdir -p backup
+          supabase db dump --db-url "$DB_URL" -f backup/roles.sql --role-only
+          supabase db dump --db-url "$DB_URL" -f backup/schema.sql
+          supabase db dump --db-url "$DB_URL" -f backup/data.sql --use-copy --data-only
+          stamp=$(date -u +%Y-%m-%d)
+          tar czf "sdaquest-$stamp.tar.gz" backup
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PASSPHRASE" \
+              --symmetric --cipher-algo AES256 -o "sdaquest-$stamp.tar.gz.gpg" "sdaquest-$stamp.tar.gz"
+          rm -rf backup "sdaquest-$stamp.tar.gz"
+          ls -la
+          echo "STAMP=$stamp" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          name: db-backup-${{ env.STAMP }}
+          path: sdaquest-*.tar.gz.gpg
+          retention-days: 90
+          if-no-files-found: error

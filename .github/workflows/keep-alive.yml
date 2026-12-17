@@ -1,0 +1,33 @@
+name: Keep Supabase awake
+
+# Supabase Free pauses projects after 7 days without database activity.
+# Twice a week we call keep_alive(), which writes one row (see migration 20261217010000).
+on:
+  schedule:
+    - cron: '17 6 * * 1,4' # Monday and Thursday, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL: ${{ secrets.SUPABASE_URL }}
+      KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - name: Write a heartbeat
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "::notice::SUPABASE_URL / SUPABASE_SECRET_KEY not set — skipping."; exit 0
+          fi
+          for i in 1 2 3; do
+            code=$(curl -s -o out.json -w '%{http_code}' -X POST "$URL/rest/v1/rpc/keep_alive" \
+              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -d '{}')
+            if [ "$code" = "200" ]; then echo "heartbeat at $(cat out.json)"; exit 0; fi
+            echo "attempt $i: HTTP $code"; sleep 20
+          done
+          echo "::error::Keep-alive failed. If the project is paused, restore it in the Supabase dashboard."
+          exit 1
