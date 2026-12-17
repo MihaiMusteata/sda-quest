@@ -69,9 +69,10 @@ Status legend: `[x]` done · `[ ]` todo · `[~]` partially done / blocked (see B
 
 ## Phase 9 — Deploy
 
-- [~] Cloudflare Pages, Supabase cloud, secrets — **blocked on owner accounts** (see Blockers)
+- [x] Cloudflare Pages (https://sda-quest.pages.dev), Supabase cloud (`eu-central-1`, Free), 7 GitHub secrets, `ALLOWED_ORIGINS` (2026-12-17)
 - [x] deploy-supabase (after green CI), keep-alive (writes a heartbeat, Mon+Thu) + encrypted weekly backup workflows; CSP/caching `_headers`
-- [~] `DEPLOY.md` complete (step by step); production verification pending deploy
+- [x] `DEPLOY.md` complete (step by step) + production verified (DEPLOY.md › Current production setup)
+- [ ] later: Google OAuth, custom SMTP (owner)
 
 ## Phase 10 — Finish
 
@@ -81,8 +82,7 @@ Status legend: `[x]` done · `[ ]` todo · `[~]` partially done / blocked (see B
 
 ## Blockers (need the owner)
 
-1. **GitHub repository** — create (public recommended) and push `main`. (2026-12-17)
-2. **Supabase cloud project** + access token, DB password, keys, pooler URL → 7 GitHub secrets (docs/DEPLOY.md §2–3).
-3. **Cloudflare Pages** project connected to the repo with the env vars (docs/DEPLOY.md §4).
-4. **OAuth apps** (GitHub, Google) + Supabase URL configuration (docs/DEPLOY.md §5); optional custom SMTP.
-   Everything else is done and verified locally against Supabase running in Docker.
+1. ~~GitHub repository~~ — done (2026-12-17).
+2. ~~Supabase cloud project + secrets~~ — done (2026-12-17).
+3. ~~Cloudflare Pages~~ — done (2026-12-17).
+4. ~~GitHub OAuth + URL configuration~~ — done (2026-12-17). Open: **Google OAuth** and **custom SMTP** (docs/DEPLOY.md › Later).

@@ -127,6 +127,8 @@ select public.promote_teacher('your.email@university.ro');
 
 ### 7. Verify production
 
+Smoke checks without a browser are possible with a temporary user created through the Auth admin API (secret key) and deleted afterwards; never leave test users in production.
+
 - Open the site as a guest, solve level 1 → "Salvat local".
 - Sign in (each provider) → import banner → "Sincronizat" after a solve; check `progress` / `user_stats` rows in the Table Editor.
 - In the browser console try a forged write — it must fail with 403/401:
@@ -139,6 +141,37 @@ select public.promote_teacher('your.email@university.ro');
   ```
 - Teacher: create a class, join from a second account with the code, check the dashboard + CSV.
 - Actions → run **Keep Supabase awake** and **Weekly database backup** manually once.
+
+## Current production setup (2026-12-17)
+
+No secret values here; they live in GitHub Secrets, the Cloudflare/Supabase dashboards and the owner's git-ignored `.secrets/deploy.env`.
+
+| What                       | Value                                                                                                                                              |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site                       | https://sda-quest.pages.dev (Cloudflare Pages, Git integration on `main`; PR previews on `*.sda-quest.pages.dev`)                                  |
+| Repository                 | https://github.com/MihaiMusteata/sda-quest (public)                                                                                                |
+| Supabase project           | `sda-quest`, ref `jgzhcndhytnklpcsuwpy`, region `eu-central-1` (Frankfurt), Free plan                                                              |
+| Pages env (Prod + Preview) | `NODE_VERSION`, `PNPM_VERSION`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`                                                               |
+| GitHub Actions secrets     | the 7 from §3                                                                                                                                      |
+| CLI token                  | `sda-quest-ci` — scoped to this project, no org/billing access, never expires (§2.3)                                                               |
+| Edge Function secrets      | `ALLOWED_ORIGINS` = `https://sda-quest.pages.dev,https://*.sda-quest.pages.dev`                                                                    |
+| Auth URLs                  | Site URL `https://sda-quest.pages.dev`; redirects `https://sda-quest.pages.dev/**`, `https://*.sda-quest.pages.dev/**`, `http://localhost:5173/**` |
+| Auth providers             | Email (magic link, built-in mailer) + GitHub                                                                                                       |
+
+### Verified in production (2026-12-17)
+
+- Deploy Supabase green (3 migrations, `submit` deployed); it also runs automatically after green CI on `main`.
+- Guest solve on the live site → 3★, "Salvat local"; the full desktop e2e suite (23 tests incl. axe) passes against the live URL; no console/CSP errors.
+- GitHub sign-in redirects through Supabase to github.com with the right callback.
+- Server-verified submit with a temporary user (deleted afterwards): wrong code → `wrong_list`, 0★; reference → `ok`, 2★ on 2nd attempt, +27 XP; the user reads their own `progress`/`user_stats`/`attempts`.
+- Forged writes refused: anon/user `INSERT progress` (401/403), user `PATCH user_stats` (403), `award`/`log_attempt`/`promote_teacher` RPCs not callable, unknown level → 404, no token → 401; XP unchanged afterwards.
+- CORS: the site and preview origins allowed, other origins get `null`.
+- Keep-alive run wrote a heartbeat; backup run produced `db-backup-2026-12-17` (roles/schema/data, decrypts with `BACKUP_PASSPHRASE`, kept 90 days).
+
+### Later (not set up yet)
+
+- **Google OAuth** (§5): the login page shows only the providers enabled in Supabase (read at runtime), so the Google button appears by itself once the provider is enabled — no redeploy.
+- **Custom SMTP** (§5): until then magic-link email is limited to a few messages per hour — fine for the owner, not for a whole class. Students should use GitHub (or Google once enabled).
 
 ## Operations
 
