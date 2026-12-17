@@ -42,16 +42,30 @@ Order matters: GitHub → Supabase → secrets → Cloudflare → auth providers
 2. When the project is ready, collect (Project Settings):
    - **Project ref**: the `xxxx` in `https://xxxx.supabase.co` (Settings → General).
    - **Publishable key** `sb_publishable_…` and **Secret key** `sb_secret_…` (Settings → API Keys).
-   - **Session pooler connection string** (Connect button → _Session pooler_), with the password filled in: `postgresql://postgres.xxxx:PASSWORD@aws-0-REGION.pooler.supabase.com:5432/postgres`.
-3. Personal **access token** for the CLI: https://supabase.com/dashboard/account/tokens → _Generate new token_ (`github-actions-sda-quest`).
+   - **Session pooler connection string** (Connect button → _Session pooler_), with the password filled in **URL-encoded**: `postgresql://postgres.xxxx:PASSWORD@aws-0-REGION.pooler.supabase.com:5432/postgres`. Whenever you reset the database password, update both `SUPABASE_DB_PASSWORD` and this URL.
+3. **Access token** for the CLI: https://supabase.com/dashboard/account/tokens → _Generate new token_. We use a **scoped token** named `sda-quest-ci`, limited to this one project, with no organization or billing access, no expiry. Migrations and dumps authenticate with the database password; the token must allow the rest (a `403`/`unauthorized` from `api.supabase.com` in a workflow means a permission is missing):
+   - read the project and its database/pooler configuration (`supabase link`, `db push --remote`);
+   - deploy Edge Functions (`functions deploy`);
+   - read/write Edge Function secrets (`secrets set`, step 2.4).
 4. Edge Function secret (restricts CORS to the site; set after step 4 when you know the URL):
    ```bash
-   pnpm exec supabase secrets set --project-ref xxxx ALLOWED_ORIGINS="https://sda-quest.pages.dev,https://*.sda-quest.pages.dev"
+   SUPABASE_ACCESS_TOKEN=… pnpm exec supabase secrets set --remote=xxxx --yes \
+     ALLOWED_ORIGINS="https://sda-quest.pages.dev,https://*.sda-quest.pages.dev"
    ```
+   Supabase CLI 3 targets the **local** stack by default: every hosted command needs `--remote` (and `--yes` when it changes something). CI pins the CLI to the same version as the local devDependency (see `.github/CI.md`).
 
 ### 3. GitHub secrets
 
-Settings → Secrets and variables → Actions → _New repository secret_ (or `gh secret set NAME` in a terminal — it prompts for the value, so it never lands in shell history):
+Settings → Secrets and variables → Actions → _New repository secret_ (or `gh secret set NAME` in a terminal — it prompts for the value, so it never lands in shell history).
+
+If you keep the values in a git-ignored `.secrets/deploy.env` (`.secrets/` is in `.gitignore`), set them without printing anything. Use **bash** (zsh has no `${!n}`):
+
+```bash
+bash -c 'set -euo pipefail; set -a; . .secrets/deploy.env; set +a
+for n in SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF SUPABASE_DB_PASSWORD SUPABASE_URL \
+         SUPABASE_SECRET_KEY SUPABASE_DB_URL BACKUP_PASSPHRASE; do
+  [ -n "${!n}" ]; printf %s "${!n}" | gh secret set "$n"; done'
+```
 
 | Secret                  | Value                                                      | Used by         |
 | ----------------------- | ---------------------------------------------------------- | --------------- |
@@ -63,7 +77,7 @@ Settings → Secrets and variables → Actions → _New repository secret_ (or `
 | `SUPABASE_DB_URL`       | session pooler string                                      | backup          |
 | `BACKUP_PASSPHRASE`     | a long random passphrase (store it in a password manager!) | backup          |
 
-Then Actions → **Deploy Supabase** → _Run workflow_: it links the project, runs `supabase db push` (all migrations) and deploys `submit`. Check the log ends green.
+Then Actions → **Deploy Supabase** → _Run workflow_: it links the project, runs `supabase db push --remote` (all migrations) and deploys `submit`. Check the log ends green. `password authentication failed for user "postgres"` means `SUPABASE_DB_PASSWORD` is not the current database password.
 
 ### 4. Cloudflare Pages
 
