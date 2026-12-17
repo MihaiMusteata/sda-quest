@@ -1,0 +1,62 @@
+.mas {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+.bubble {
+  flex: 1;
+  position: relative;
+  background: var(--panel);
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 11px 14px;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  bottom: 18px;
+  width: 16px;
+  height: 16px;
+  background: var(--panel);
+  border-right: var(--border) solid var(--line);
+  border-top: var(--border) solid var(--line);
+  transform: rotate(45deg);
+}
+.pop {
+  animation: pop 0.35s ease-out;
+}
+.img {
+  height: 138px;
+  width: auto;
+  flex: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+}
+.ok,
+.hint {
+  animation: hop 0.5s ease-out;
+}
+.bad {
+  animation: shk 0.45s;
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes shk {
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+@media (max-width: 520px) {
+  .img {
+    height: 104px;
+  }
+}
