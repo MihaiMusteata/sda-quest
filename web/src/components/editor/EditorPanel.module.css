@@ -1,0 +1,118 @@
+.ed {
+  grid-area: ed;
+  overflow: hidden;
+  background: var(--ed-bg);
+  border-color: var(--ed-line);
+  color: var(--ed-ink);
+}
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px 0;
+  background: var(--ed-tabs);
+}
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ed-bg);
+  border-radius: 10px 10px 0 0;
+  padding: 8px 14px;
+  font: 600 13px var(--font-code);
+  color: var(--ed-ink);
+}
+.tab svg {
+  width: 14px;
+  fill: #3cc8f2;
+}
+.tabs small {
+  font-size: 12.5px;
+  color: var(--ed-mute);
+  padding-bottom: 8px;
+}
+.struct {
+  margin: 0;
+  padding: 10px 14px 6px 54px;
+  font: 13px/1.5 var(--font-code);
+  color: #a3a29b;
+  white-space: pre-wrap;
+}
+.struct b {
+  color: #6ee7b7;
+  font-weight: 600;
+}
+.strip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--ed-strip);
+  color: var(--ed-strip-ink);
+  border-top: 1px solid var(--ed-line);
+  min-height: 40px;
+}
+.strip.err {
+  background: #3a1c1e;
+  color: #ffb3b0;
+}
+.strip.warn {
+  background: #382c10;
+  color: #f8d27a;
+}
+.strip.ok {
+  background: #14301f;
+  color: #8be7b2;
+}
+.strip code {
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+}
+.ctr {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.run {
+  flex: 1;
+  background: var(--ed-run) !important;
+  border-color: var(--ed-run) !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  min-width: 180px;
+}
+.run:hover {
+  background: var(--ed-run-hover) !important;
+}
+.run svg {
+  width: 15px;
+  fill: #fff;
+}
+.busy {
+  opacity: 0.7;
+}
+.ctr :global(.btn) {
+  background: var(--ed-btn);
+  border-color: var(--ed-btn-line);
+  color: var(--ed-ink);
+}
+.ctr :global(.btn):hover {
+  border-color: var(--ed-ink);
+}
+.ctr select {
+  font: 600 15px var(--font-ui);
+  min-height: var(--target);
+  border-radius: var(--r-md);
+  border: var(--border) solid var(--ed-btn-line);
+  background: var(--ed-btn);
+  color: var(--ed-ink);
+  padding: 0 8px;
+}
+.ed :global(.cm-host) {
+  border-top: 1px solid transparent;
+}
