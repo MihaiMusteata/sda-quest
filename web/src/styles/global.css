@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 16px/1.55 var(--font-ui);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-ui);
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+code {
+  font-family: var(--font-code);
+  font-size: 0.88em;
+  background: var(--cyb);
+  color: var(--cy);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+}
+a {
+  color: var(--cy);
+}
+:focus-visible {
+  outline: 3px solid var(--cy);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- shared primitives (prototype .btn / .card) */
+.btn {
+  font: 700 15px var(--font-ui);
+  min-height: var(--target);
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  border: var(--border) solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.btn:hover {
+  border-color: var(--ink);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.btn.go {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+:root[data-theme='dark'] .btn.go {
+  color: #0b1a12;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .btn.go {
+    color: #0b1a12;
+  }
+}
+.btn.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--panel);
+}
+.card {
+  background: var(--panel);
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-xl);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0.3;
+  }
+}

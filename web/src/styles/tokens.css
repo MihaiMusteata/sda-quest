@@ -1,0 +1,107 @@
+/* Design tokens — ported 1:1 from docs/reference/prototype.html (:root).
+   Light/dark via light-dark(); data-theme on <html> forces a scheme.
+   AA adjustments vs. the prototype (WCAG 4.5:1 for text): light --cy #0796c4→#07739a,
+   --ok #15884b→#127a45, --bad #d63434→#c12c2c, --warn #9a6700→#8a5c00, --p1 #e2620d→#b84f0a,
+   --p4 #0b8a84→#07746d; editor gutter #5b5a56→#8a8983, comments #7d7c76→#8f8e88,
+   run button #1f9d5a→#16804a. See ADR-013.
+   See docs/DESIGN.md before changing anything here. */
+:root {
+  color-scheme: light dark;
+
+  /* surfaces & text */
+  --bg: light-dark(#f6f4ef, #111216);
+  --panel: light-dark(#fff, #1a1b21);
+  --ink: light-dark(#191a1f, #ecebe6);
+  --mute: light-dark(#6c6b66, #9c9b94);
+  --line: light-dark(#e6e2d8, #2c2e36);
+  --dot: light-dark(#e3ded2, #24262d);
+
+  /* semantic accents (fg / bg pairs) */
+  --cy: light-dark(#07739a, #3cc8f2);
+  --cyb: light-dark(#e2f4fa, #12303b);
+  --ok: light-dark(#127a45, #3fd389);
+  --okb: light-dark(#e4f5ea, #132b1e);
+  --bad: light-dark(#c12c2c, #ff6b6b);
+  --badb: light-dark(#fdeaea, #36191b);
+  --warn: light-dark(#8a5c00, #f0c14f);
+  --warnb: light-dark(#fdf3dc, #33290f);
+  --sun: #f5b301;
+  --sun-ink: #3a2a00;
+
+  /* pointer colours: p0 is always head; p1..p5 assigned in declaration order; p6 = fallback */
+  --p0: light-dark(#6a46e6, #a08cff);
+  --p1: light-dark(#b84f0a, #ff9a4d);
+  --p2: light-dark(#cc2d76, #ff74b1);
+  --p3: light-dark(#2b66d9, #7ea8ff);
+  --p4: light-dark(#07746d, #3fd0c7);
+  --p5: light-dark(#8a6a00, #e3b43c);
+  --p6: light-dark(#55565c, #a3a39d);
+
+  /* component-specific surfaces */
+  --task-bg: light-dark(#fffaf0, #1c1b19);
+  --task-line: light-dark(#efe4cc, #2f2c25);
+  --board-bg: light-dark(#fcfbf8, #16171c);
+  --cap-bg: light-dark(#f4f2ec, #202128);
+  --node-shadow: light-dark(#e8e3d7, #0c0d10);
+  --node-slot: light-dark(#f2efe8, #24252c);
+  --streak-bg: light-dark(#fff1e6, #33200f);
+  --streak-line: light-dark(#ffd8b8, #5a3515);
+  --streak-ink: light-dark(#b2460a, #ffab6b);
+  --stars-bg: light-dark(#fff8df, #2f2810);
+  --stars-line: light-dark(#f6e2a0, #56471a);
+  --tag-ink: light-dark(#fff, #111);
+  --teach-bg: light-dark(#191a1f, #0b0c0f);
+
+  /* editor (always dark) */
+  --ed-bg: #17181d;
+  --ed-tabs: #111216;
+  --ed-line: #26282f;
+  --ed-ink: #e7e5de;
+  --ed-mute: #8e8d87;
+  --ed-gutter: #8a8983;
+  --ed-btn: #22232a;
+  --ed-btn-line: #33353e;
+  --ed-strip: #1f2026;
+  --ed-strip-ink: #a9a8a1;
+  --ed-run: #16804a;
+  --ed-run-hover: #126c3e;
+  /* editor pointer colours (dark variants, = .v0..v5 in the prototype) */
+  --ev0: #b5a3ff;
+  --ev1: #ffa263;
+  --ev2: #ff7fb9;
+  --ev3: #8fb3ff;
+  --ev4: #58dcd3;
+  --ev5: #ecc256;
+
+  /* typography */
+  --font-ui: 'Nunito Variable', Nunito, system-ui, sans-serif;
+  --font-code: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* radii */
+  --r-xs: 5px;
+  --r-sm: 9px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --gutter: max(2.5vw, 16px);
+  --page-max: 1500px;
+
+  /* sizes */
+  --target: 44px;
+  --border: 1.5px;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
