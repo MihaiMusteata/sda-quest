@@ -1,0 +1,15 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px var(--gutter);
+  background: var(--cyb);
+  border-bottom: var(--border) solid var(--line);
+  font-size: 15px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}

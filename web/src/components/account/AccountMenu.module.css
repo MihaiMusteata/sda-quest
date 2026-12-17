@@ -1,0 +1,24 @@
+.btn {
+  padding: 0 12px;
+}
+.label {
+  display: none;
+}
+@media (min-width: 1641px) {
+  .label {
+    display: inline;
+  }
+}
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--p0);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 900 12px var(--font-ui);
+}
+:root[data-theme='dark'] .avatar {
+  color: #111;
+}
