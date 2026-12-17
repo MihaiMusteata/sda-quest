@@ -52,7 +52,7 @@ jobs:
           deno-version: v2.x
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.6.0
       - run: node scripts/vendor-functions.mjs
       - name: Edge Function — typecheck + tests
         working-directory: supabase/functions/submit

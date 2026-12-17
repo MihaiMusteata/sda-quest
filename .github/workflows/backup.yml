@@ -29,14 +29,14 @@ jobs:
       - uses: supabase/setup-cli@v1
         if: steps.cfg.outputs.skip != 'true'
         with:
-          version: latest
+          version: 3.6.0
       - name: Dump
         if: steps.cfg.outputs.skip != 'true'
         run: |
           mkdir -p backup
-          supabase db dump --db-url "$DB_URL" -f backup/roles.sql --role-only
-          supabase db dump --db-url "$DB_URL" -f backup/schema.sql
-          supabase db dump --db-url "$DB_URL" -f backup/data.sql --use-copy --data-only
+          supabase db dump --remote="$DB_URL" -f backup/roles.sql --role-only
+          supabase db dump --remote="$DB_URL" -f backup/schema.sql
+          supabase db dump --remote="$DB_URL" -f backup/data.sql --use-copy --data-only
           stamp=$(date -u +%Y-%m-%d)
           tar czf "sdaquest-$stamp.tar.gz" backup
           gpg --batch --yes --pinentry-mode loopback --passphrase "$PASSPHRASE" \

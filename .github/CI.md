@@ -1,7 +1,5 @@
 # CI.md — CI/CD and scheduled workflows
 
-> Status: phase 1 (CI only). Deploy, keep-alive and backup workflows are added in phases 6 and 9.
-
 ## Purpose
 
 GitHub Actions keep `main` green and deploy everything that is not Cloudflare Pages.
@@ -14,6 +12,9 @@ workflows/
                   job check   — mascot check, format, lint, typecheck, tests+coverage, content validation, build
                   job backend — vendor engine/content, Deno check+test of `submit`, local Postgres + pgTAP RLS tests
                   job e2e     — Playwright (desktop + phone) against the production build, incl. axe a11y
+  deploy-supabase.yml  after CI succeeds on main (or manual): link, `db push --remote`, deploy `submit`
+  keep-alive.yml       Mon + Thu 06:17 UTC: heartbeat via the `keep_alive` RPC so the Free project is not paused
+  backup.yml           Sun 02:41 UTC (or manual): roles/schema/data dump, gpg-encrypted, artifact kept 90 days
 dependabot.yml    weekly npm updates (minor/patch grouped), monthly action updates
 ```
 
@@ -30,13 +31,22 @@ dependabot.yml    weekly npm updates (minor/patch grouped), monthly action updat
 
 ## Secrets
 
-| Name       | Used by | Added in |
-| ---------- | ------- | -------- |
-| _none yet_ |         |          |
+| Name                    | Used by                        |
+| ----------------------- | ------------------------------ |
+| `SUPABASE_ACCESS_TOKEN` | deploy-supabase (scoped token) |
+| `SUPABASE_PROJECT_REF`  | deploy-supabase                |
+| `SUPABASE_DB_PASSWORD`  | deploy-supabase                |
+| `SUPABASE_URL`          | keep-alive                     |
+| `SUPABASE_SECRET_KEY`   | keep-alive                     |
+| `SUPABASE_DB_URL`       | backup (session pooler URL)    |
+| `BACKUP_PASSPHRASE`     | backup (gpg symmetric)         |
+
+Workflows that need secrets skip themselves with a notice when they are missing.
 
 ## Known pitfalls
 
 - `--frozen-lockfile`: commit `pnpm-lock.yaml` with every dependency change.
+- The Supabase CLI is pinned (`version: 3.6.0` in every `setup-cli` step, same as the local devDependency). CLI 3 targets the **local** stack by default: hosted commands need `--remote` (`db push --remote`, `db dump --remote=<url>`, `functions deploy --remote=<ref>`) and `--yes` in CI. Bump all pins together and re-run Deploy Supabase + Backup manually.
 
 ## Relevant tests
 
