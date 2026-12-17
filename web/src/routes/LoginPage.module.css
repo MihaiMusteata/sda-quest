@@ -1,0 +1,65 @@
+.box {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 26px;
+  position: relative;
+}
+.img {
+  position: absolute;
+  right: 18px;
+  top: -40px;
+  height: 110px;
+  width: auto;
+}
+.providers {
+  display: grid;
+  gap: 8px;
+}
+.or {
+  margin: 18px 0 10px;
+  font-size: 14px;
+  color: var(--mute);
+  text-align: center;
+}
+.form {
+  display: grid;
+  gap: 8px;
+}
+.form label {
+  font-weight: 800;
+  font-size: 14px;
+}
+.form input,
+.input {
+  font: 600 16px var(--font-ui);
+  min-height: var(--target);
+  border-radius: var(--r-md);
+  border: var(--border) solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0 12px;
+}
+.ok {
+  background: var(--okb);
+  color: var(--ok);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+}
+.err {
+  background: var(--badb);
+  color: var(--bad);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  margin: 12px 0 0;
+}
+.note {
+  background: var(--warnb);
+  color: var(--warn);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+}
+@media (max-width: 520px) {
+  .img {
+    display: none;
+  }
+}
