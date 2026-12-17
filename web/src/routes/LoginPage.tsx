@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 import { AccountMenu } from '../components/account/AccountMenu.tsx';
 import { TopBar } from '../components/topbar/TopBar.tsx';
 import { useAuth } from '../auth/store.ts';
-import { supabase } from '../lib/supabase.ts';
+import { fetchProviders, type OAuthProvider } from '../auth/providers.ts';
+import { supabase, supabaseConfig } from '../lib/supabase.ts';
 import { useDocumentTitle } from '../lib/useDocumentTitle.ts';
 import s from './Page.module.css';
 import l from './LoginPage.module.css';
@@ -15,10 +16,22 @@ export default function LoginPage() {
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // null while loading; then only the providers enabled in Supabase
+  const [providers, setProviders] = useState<OAuthProvider[] | null>(null);
+  useEffect(() => {
+    if (!supabaseConfig) return;
+    let live = true;
+    void fetchProviders(supabaseConfig.url, supabaseConfig.key).then(
+      (p) => live && setProviders(p),
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
   if (session) return <Navigate to="/profile" replace />;
 
   const redirectTo = `${location.origin}/profile`;
-  const oauth = async (provider: 'github' | 'google') => {
+  const oauth = async (provider: OAuthProvider) => {
     setErr(null);
     const { error } = await supabase!.auth.signInWithOAuth({ provider, options: { redirectTo } });
     if (error) setErr('Autentificarea nu a pornit. Încearcă din nou.');
@@ -63,16 +76,21 @@ export default function LoginPage() {
             </p>
           ) : (
             <>
-              <div className={l.providers}>
-                <button type="button" className="btn" onClick={() => void oauth('github')}>
-                  Continuă cu GitHub
-                </button>
-                <button type="button" className="btn" onClick={() => void oauth('google')}>
-                  Continuă cu Google
-                </button>
-              </div>
+              {providers && providers.length > 0 && (
+                <div className={l.providers}>
+                  {providers.map((p) => (
+                    <button key={p} type="button" className="btn" onClick={() => void oauth(p)}>
+                      Continuă cu {p === 'github' ? 'GitHub' : 'Google'}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className={l.or}>
-                <span>sau primește un link pe email</span>
+                <span>
+                  {providers?.length
+                    ? 'sau primește un link pe email'
+                    : 'primește un link pe email'}
+                </span>
               </div>
               <form onSubmit={magic} className={l.form}>
                 <label htmlFor="email">Adresa de email</label>

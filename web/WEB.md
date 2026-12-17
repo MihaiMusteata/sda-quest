@@ -35,6 +35,7 @@ src/
   progress/                store.ts (local progress, guest mode), drafts.ts, useProgress.ts
   sync/sync.ts             submit to the Edge Function, retry queue (localStorage sdaquest.queue), server progress, guest import
   auth/store.ts            session + profile store, onSignIn hooks, signOut (clears local progress)
+  auth/providers.ts        OAuth buttons shown = providers enabled in Supabase (/auth/v1/settings, runtime)
   lib/supabase.ts          client (null → guest-only mode when env vars are missing)
   teacher/                 api.ts (queries/RPCs), report.ts (matrix, error ranking, CSV), RequireTeacher
   lib/                     theme.ts, useDocumentTitle.ts

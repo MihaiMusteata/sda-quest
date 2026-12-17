@@ -12,3 +12,6 @@ export const supabase: SupabaseClient | null =
     : null;
 
 export const functionsUrl = url ? `${url.replace(/\/$/, '')}/functions/v1` : null;
+
+/** Project URL + publishable key (public values), for the few raw fetches the app makes. */
+export const supabaseConfig = url && key ? { url, key } : null;
