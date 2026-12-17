@@ -44,7 +44,7 @@ jobs:
           rm -rf backup "sdaquest-$stamp.tar.gz"
           ls -la
           echo "STAMP=$stamp" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.cfg.outputs.skip != 'true'
         with:
           name: db-backup-${{ env.STAMP }}
