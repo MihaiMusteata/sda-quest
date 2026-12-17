@@ -1,7 +1,17 @@
 -- pgTAP: run with `supabase test db`. Uses the users/class from seed.sql.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(24);
+
+-- privileges are explicit (new hosted projects grant nothing by default)
+select table_privs_are('public', 'progress', 'authenticated', array['SELECT'], 'authenticated only reads progress');
+select table_privs_are('public', 'user_stats', 'authenticated', array['SELECT'], 'authenticated only reads user_stats');
+select table_privs_are('public', 'attempts', 'authenticated', array['SELECT'], 'authenticated only reads attempts');
+select table_privs_are('public', 'profiles', 'authenticated', array['SELECT'], 'authenticated reads profiles (display_name via column grant)');
+select table_privs_are('public', 'classes', 'authenticated', array['SELECT', 'INSERT', 'DELETE'], 'authenticated class privileges');
+select table_privs_are('public', 'class_members', 'authenticated', array['SELECT', 'DELETE'], 'authenticated membership privileges');
+select table_privs_are('public', 'progress', 'anon', array[]::text[], 'anon has no table privileges');
+select table_privs_are('public', 'heartbeat', 'service_role', array[]::text[], 'heartbeat only via keep_alive()');
 
 -- a second student who is NOT in the class
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)

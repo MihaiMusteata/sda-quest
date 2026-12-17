@@ -11,6 +11,8 @@ config.jsonc                 local stack config (auth URLs, providers off locall
 migrations/
   20261217000000_init.sql    tables, RLS, grants, RPCs (join_class, class_progress, class_error_stats,
                              log_attempt, award, recent_attempts, promote_teacher)
+  20261217010000_keep_alive.sql      heartbeat table + keep_alive() (service role only)
+  20261217020000_explicit_table_grants.sql  revoke-all + explicit least-privilege table grants
 seed.sql                     LOCAL ONLY: profesor@example.com / student@example.com (parola123), class DEMO23
 tests/rls.test.sql           pgTAP: RLS visibility, award/streak rules, join codes, reports (supabase test db)
 functions/
@@ -38,7 +40,7 @@ functions/
 ## RLS (summary)
 
 - Students read only their own rows; teachers (`teaches(student)`) read profiles/progress/stats/attempts of members of their classes.
-- `progress`, `user_stats`, `attempts`: **no** insert/update/delete grants for `authenticated`/`anon` → only the service role writes. Verified by pgTAP and by direct REST calls (403).
+- Table privileges are **explicit** (migration `…020000_explicit_table_grants.sql`): `authenticated` gets SELECT on the six app tables, INSERT/DELETE + `update(name)` on `classes`, DELETE on `class_members`, `update(display_name)` on `profiles`; `anon` and `service_role` get nothing. Writes to `progress`, `user_stats`, `attempts`, `heartbeat` happen only inside security-definer RPCs. Verified by pgTAP (`table_privs_are`) and in production by direct REST calls (401/403).
 - `classes` insert requires `is_teacher()`. `profiles.role` cannot be changed by users (column grant on `display_name` only).
 - Teacher reports go through `class_progress(class)` and `class_error_stats(class)` (security definer, check `teacher_id = auth.uid()`).
 
@@ -85,8 +87,9 @@ pnpm exec supabase test db    # pgTAP
 - Run `pnpm vendor:functions` before `supabase start/functions serve/deploy`; otherwise the function cannot find the engine.
 - Do not run `deno` from the repo root without `--config supabase/functions/submit/deno.json`: Deno tries to "migrate" `pnpm-workspace.yaml` into `package.json`.
 - `seed.sql` is local only; never paste it into production.
+- **Never rely on default privileges.** New hosted projects grant no table privileges to `anon`/`authenticated`/`service_role`, while the local Docker stack still grants almost everything (even TRUNCATE). A new table needs explicit `grant`s in its migration plus a `table_privs_are` assertion, or it works locally and fails in production with `42501 permission denied`.
 - `attempts.code` is limited to 20 000 chars; the function rejects longer bodies before inserting.
 
 ## Relevant tests
 
-`pnpm exec supabase test db` (16 pgTAP assertions), `deno test` in `functions/submit` (3), plus the browser e2e flow (guest → magic link → import → synced solve) in `web/e2e`.
+`pnpm exec supabase test db` (24 pgTAP assertions), `deno test` in `functions/submit` (3), plus the browser e2e flow (guest → magic link → import → synced solve) in `web/e2e`.
