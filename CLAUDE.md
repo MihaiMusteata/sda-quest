@@ -4,6 +4,7 @@
 
 SDA Quest is a gamified web platform for university students taking **Data Structures and Algorithms** (Romanian: _Structuri de Date și Algoritmi_, SDA). Students write a C/C++ function, run it, and watch an animation of what _their_ code does to the data structure; mistakes are marked in red on top of the expected result (style inspired by _Learn Git Branching_). Levels, stars, XP, day streaks and a programmer-rabbit mascot keep it motivating; teachers get classes and error statistics.
 Audience: students aged 18–25 and their teachers; all UI text is Romanian.
+Repository: https://github.com/MihaiMusteata/sda-quest (public).
 Hard constraint: **deploy and maintenance cost is 0** — static SPA on Cloudflare Pages, Supabase Free, GitHub Actions. No servers of our own.
 
 ## 2. Context map

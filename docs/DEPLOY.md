@@ -32,7 +32,7 @@ Order matters: GitHub → Supabase → secrets → Cloudflare → auth providers
 
 ### 1. GitHub repository
 
-1. Create a repository (public recommended: unlimited free Actions minutes; backups are encrypted anyway — ADR-007).
+1. Repository: **https://github.com/MihaiMusteata/sda-quest** (public: unlimited free Actions minutes; backups are encrypted anyway — ADR-007).
 2. Push `main`. CI runs immediately (`.github/workflows/ci.yml`); the deploy/keep-alive/backup workflows skip with a notice until their secrets exist.
 3. Settings → Actions → General → Artifact and log retention: **90 days** (max for public repos).
 

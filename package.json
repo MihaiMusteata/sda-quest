@@ -2,6 +2,14 @@
   "name": "sda-quest",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MihaiMusteata/sda-quest.git"
+  },
+  "homepage": "https://github.com/MihaiMusteata/sda-quest#readme",
+  "bugs": {
+    "url": "https://github.com/MihaiMusteata/sda-quest/issues"
+  },
   "packageManager": "pnpm@10.33.0",
   "engines": {
     "node": ">=22.12"
