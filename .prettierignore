@@ -1,0 +1,7 @@
+docs/reference/
+pnpm-lock.yaml
+**/dist/
+coverage/
+supabase/.temp/
+web/playwright-report/
+web/test-results/
