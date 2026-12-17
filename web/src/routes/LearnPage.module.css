@@ -1,0 +1,29 @@
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
+  grid-template-areas:
+    'task stage'
+    'ed stage';
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+  padding: 18px var(--gutter);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  align-items: start;
+}
+@media (max-width: 1080px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'task'
+      'stage'
+      'ed';
+    grid-template-rows: auto;
+  }
+}
+@media (max-width: 520px) {
+  .main {
+    padding: 12px 10px;
+    gap: 12px;
+  }
+}
